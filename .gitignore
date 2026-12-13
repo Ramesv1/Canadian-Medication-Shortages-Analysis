@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Local VS Code configuration
+.vscode/
+
+# Raw datasets
+*.csv
+*.json
+*.xlsx
+
+# SQL Server database and backup files
+*.bak
+*.mdf
+*.ldf
+
+# Credentials and environment variables
+.env
+.env.*
+*.pem
+*.key
