@@ -85,3 +85,78 @@ round(coefficient_of_variation, 2)
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #Descriptive analysis of the shortage duration has been completed. Now with the information, I could establish a duration threshold and justify the selection
 # And define a prolong vs non-prolonged duration
+
+#The 3rd QR (133 days) was selected a as the threshold for prolonged shortages because it identifies durations withing the upper portion of the distribution
+# The definition/criteria is a data-driven, study specfic
+prolonged_threshold <- quantile(
+    study_shortage_periods$observed_duration_days,
+    probs = 0.75
+)
+# observe how many completed and censored exceed the threshold
+table(
+    study_shortage_periods$observed_duration_days > prolonged_threshold,
+    study_shortage_periods$observation_status
+)
+#assign the classification 
+# prolonged - exceeds 133 days
+#non-prolonged - completed within 133 days
+#undetermined - censored without exceeding 133 days
+study_shortage_periods$prolonged_status <-ifelse(
+    test= study_shortage_periods$observed_duration_days > prolonged_threshold,
+    yes = "Prolonged",
+    no = ifelse(
+        test = study_shortage_periods$observation_status == "Completed",
+        yes = "Non-Prolonged",
+        no = "Undetermined"
+    )
+)
+table(study_shortage_periods$prolonged_status)
+round(
+    prop.table(table(study_shortage_periods$prolonged_status)) * 100,
+    2
+)
+
+#Final checks
+# Final validation of shortage duration analysis
+
+# Check for missing observed durations
+sum(is.na(study_shortage_periods$observed_duration_days))
+
+# Check for negative durations
+sum(study_shortage_periods$observed_duration_days < 0)
+
+# Check for observation end dates beyond the study cutoff
+sum(study_shortage_periods$observation_end_date > study_cutoff_date)
+
+# Check for missing prolonged shortage classifications
+sum(is.na(study_shortage_periods$prolonged_status))
+
+# Check for incorrectly classified prolonged shortages
+sum(
+    (study_shortage_periods$prolonged_status == "Prolonged") !=
+    (study_shortage_periods$observed_duration_days > prolonged_threshold)
+)
+
+# Check whether any censored shortages were classified as non-prolonged
+sum(
+    study_shortage_periods$observation_status == "Censored" &
+    study_shortage_periods$prolonged_status == "Non-Prolonged"
+)
+
+# Check whether any completed shortages were classified as undetermined
+sum(
+    study_shortage_periods$observation_status == "Completed" &
+    study_shortage_periods$prolonged_status == "Undetermined"
+)
+nrow(study_shortage_periods)
+
+#Final summary
+#OF the 4,148 shortages, 3,393 were completed within the observation period and 755 were censored
+#Observed shortage durations demonstrated a positively skewed distribution with a mean of 112.1 days and a median of 57 days.
+#Substanstial deviation obsdrved with SD of 142.30days, IQR of 109 days, and CV of 126.95%
+#The third quartile was selected as the study-specific threshold for classifying prolonged shortages
+#Non-prolonged: 2788 (67.21%)
+#Prolonged: 1030 (24.83%)
+#Undetermined: 330 (7.96%)
+#All duration and prolonged shortage classification validation checks passed
+#Primary analytical dataframe: study_shortage_periods (4184 records)
