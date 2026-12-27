@@ -197,36 +197,51 @@ These additional rows represent valid ingredient associations rather than errone
 
 ### Phase 3 — Statistical Analysis (R)
 
-Status: Upcoming
+## Phase 3: Statistical Analysis in R (In Progress)
 
-The third phase will focus on investigating the research question through exploratory data analysis, inferential statistics, and statistical modelling.
+### Analysis Workflow
 
-I intend to retrieve the validated datasets directly from SQL Server into R.
+| Script | Objective | Status |
+|---|---|---|
+| 01 | Establish SQL Server database connection | Complete |
+| 02 | Import and validate datasets | Complete |
+| 03 | Establish the initial study population | Complete |
+| 04 | Identify and classify recurring shortages | Complete |
+| 05 | Analyze shortage duration | In Progress |
 
-The proposed analytical workflow includes:
+### Shortage Recurrence Analysis
 
-- Establishing analytical inclusion and exclusion criteria.
-- Calculating shortage duration and recurrence frequency.
-- Identifying recurring and prolonged shortage episodes.
-- Examining temporal trends and distributions.
-- Comparing shortage patterns across medication characteristics.
-- Investigating ingredient-specific shortage patterns.
-- Conducting appropriate hypothesis tests.
-- Developing multivariable statistical models.
-- Identifying medications and ingredients that may warrant closer supply monitoring.
+Identical and overlapping shortage reports were consolidated
+into distinct shortage periods using DIN as the pharmaceutical
+product identifier.
 
-Potential statistical methods include:
+| Classification | Frequency | Percentage |
+|---|---:|---:|
+| First observed | 831 | 20.03% |
+| Recurring | 3,317 | 79.97% |
+| Total | 4,148 | 100% |
 
-- Descriptive statistics
-- Correlation analysis
-- Chi-square tests
-- t-tests and ANOVA
-- Non-parametric hypothesis tests
-- Logistic regression
-- Count-based regression models
-- Survival analysis
+Approximately 80% of shortages beginning in 2024–2025
+were classified as recurring shortages.
 
-The final selection of statistical methods will depend on the characteristics of the data, statistical assumptions, and suitability for the research objectives.
+### Shortage Duration Analysis
+
+![Distribution of Observed Shortage Duration](figures/shortage_duration_histogram.png)
+
+| Descriptive Statistic | Observed Duration (Days) |
+|---|---:|
+| Minimum | 0 |
+| First Quartile | 24 |
+| Median | 57 |
+| Mean | 112.1 |
+| Third Quartile | 133 |
+| Maximum | 730 |
+
+The distribution of observed shortage durations is positively
+skewed, with a mean of 112.1 days and a median of 57 days.
+
+Durations were measured up to December 31, 2025, accounting
+for shortages that were not completed by the study cutoff.
 
 ### Phase 4 — Data Visualization (Power BI)
 
