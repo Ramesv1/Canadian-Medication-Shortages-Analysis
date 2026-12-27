@@ -237,7 +237,7 @@ were classified as recurring shortages.
 | Third Quartile | 133 |
 | Maximum | 730 |
 
-The distribution of observed shortage durations is positively
+The distribution of observed shortage durations is positivelys
 skewed, with a mean of 112.1 days and a median of 57 days.
 
 Durations were measured up to December 31, 2025, accounting
@@ -319,6 +319,8 @@ These considerations will inform future improvements to the workflow.
     ├── 08_data_transformation.sql
     ├── 09_clean_data_validation.sql
     └── 10_analytical_dataset_preparation.sql
+└── r/
+    ├──
 ```
 
 The repository will be expanded as the remaining phases are completed.
@@ -329,11 +331,11 @@ The repository will be expanded as the remaining phases are completed.
 |---|---|---|
 | Phase 1 — Data Extraction | Python | Complete |
 | Phase 2 — Data Preparation and Validation | SQL | Complete |
-| Phase 3 — Statistical Analysis | R | Upcoming |
+| Phase 3 — Statistical Analysis | R | In Progress |
 | Phase 4 — Data Visualization | Power BI | Planned |
 | Phase 5 — Final Report | Documentation | Planned |
 
-**Last updated: December 12, 2026**
+**Last updated: December 27, 2026**
 
 This project is currently in development. The data extraction, transformation, and validation stages have been completed. The next stage will focus on statistical analysis and investigating the research question.
 

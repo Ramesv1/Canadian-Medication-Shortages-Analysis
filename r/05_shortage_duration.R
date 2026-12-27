@@ -67,3 +67,21 @@ hist(
 )
 dev.off()
 
+# next is to measure the variability in the observations
+#standard deviation - 142.2989
+sd(study_shortage_periods$observed_duration_days)
+
+#IQR - 109
+IQR(study_shortage_periods$observed_duration_days)
+
+# Coefficient of variation - 126.95
+coefficient_of_variation <- (
+    sd(study_shortage_periods$observed_duration_days) /
+    mean(study_shortage_periods$observed_duration_days)
+) * 100
+round(coefficient_of_variation, 2)
+#the CV was over 100%, indicating a large variability in observed shortage duration relative to the mean
+# given the right skewed distribution, the median and IQR are less sensitive to the extreme observations
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#Descriptive analysis of the shortage duration has been completed. Now with the information, I could establish a duration threshold and justify the selection
+# And define a prolong vs non-prolonged duration
